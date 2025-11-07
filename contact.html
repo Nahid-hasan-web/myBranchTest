@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us</title>
+    <style>
+      :root {
+        --bg: #f4f7fb;
+        --card: #ffffff;
+        --accent: #1167b1;
+        --muted: #6b7280;
+        --radius: 12px;
+        --max: 980px;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, var(--bg), #eef3fb);
+        color: #0f172a;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.4;
+        padding: 32px 16px;
+      }
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: 0 6px 30px rgba(16, 24, 40, 0.08);
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+      }
+      @media (max-width: 880px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        padding: 36px;
+      }
+      header h1 {
+        margin: 0 0 8px 0;
+        font-size: 1.6rem;
+        letter-spacing: -0.2px;
+      }
+      header p.lead {
+        margin: 0 0 22px 0;
+        color: var(--muted);
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+      }
+      .row .field {
+        flex: 1;
+      }
+      label {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #e6e9ef;
+        border-radius: 10px;
+        background: #fff;
+        font-size: 0.95rem;
+      }
+      input:focus,
+      textarea:focus {
+        outline: 2px solid rgba(17, 103, 177, 0.12);
+        border-color: var(--accent);
+      }
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 6px;
+      }
+      button[type="submit"] {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        padding: 10px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(17, 103, 177, 0.14);
+      }
+      button[type="submit"]:active {
+        transform: translateY(1px);
+      }
+      .secondary {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .aside {
+        background: linear-gradient(180deg, #f7fbff, #ffffff);
+        border-left: 1px solid #f1f5f9;
+        padding: 28px;
+      }
+      .contact-card {
+        background: transparent;
+        border-radius: 8px;
+        padding: 8px;
+      }
+      .info-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .info-item strong {
+        display: block;
+      }
+      .small {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .phone {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .map {
+        width: 100%;
+        height: 160px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #dfefff, #eaf4ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+      }
+      footer {
+        padding: 16px 36px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        background: transparent;
+        text-align: center;
+      }
+      .success {
+        display: none;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #e6ffef;
+        color: #064e3b;
+        border: 1px solid #bbf7d0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container" role="main">
+      <section class="panel">
+        <header>
+          <h1>Get in touch</h1>
+          <p class="lead">
+            Have a question or want to work together? Fill out the form and
+            we'll get back to you within 24–48 hours.
+          </p>
+        </header>
+
+        <form id="contactForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="(555) 555-0123"
+                pattern="[0-9+()\-\s]{7,20}"
+                aria-describedby="phoneHelp"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              required
+              aria-required="true"
+            />
+          </div>
+
+          <div>
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tell us about your project or question"
+              required
+              aria-required="true"
+            ></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit">Send message</button>
+            <div class="secondary">
+              Or email us at
+              <a href="mailto:hello@example.com">hello@example.com</a>
+            </div>
+          </div>
+
+          <div id="success" class="success" role="status">
+            Thanks — your message was sent. We'll be in touch shortly.
+          </div>
+        </form>
+      </section>
+
+      <aside class="aside" aria-labelledby="contact-info">
+        <h2 id="contact-info" style="margin-top: 0; margin-bottom: 12px">
+          Contact details
+        </h2>
+        <div class="contact-card">
+          <div class="info-item">
+            <div>
+              <strong>Address</strong>
+              <div class="small">
+                123 Example Ave, Suite 400<br />City, State 12345
+              </div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <strong>Phone</strong>
+              <div class="phone">(555) 555-0123</div>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div>
+              <strong>Business hours</strong>
+              <div class="small">Mon–Fri, 9:00 AM — 5:00 PM</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px">
+            <div class="map" aria-hidden="true">Map placeholder</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Example Company — All rights reserved.
+    </footer>
+
+    <script>
+      // Small client-side behavior: show success message and clear form (demo only)
+      document.getElementById("year").textContent = new Date().getFullYear();
+      const form = document.getElementById("contactForm");
+      const success = document.getElementById("success");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        // Basic HTML5 validity check
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        // Simulate send
+        success.style.display = "block";
+        // Optionally clear fields
+        form.reset();
+        setTimeout(() => (success.style.display = "none"), 6000);
+      });
+    </script>
+  </body>
+</html>
